@@ -1,0 +1,9 @@
+{
+  "name": "IntellecTea",
+  "short_name": "IntellecTea",
+  "description": "Coffee-themed study workspace with notes, slides, focus timer, and files.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#2B1912",
+  "theme_color": "#2B1912"
+}

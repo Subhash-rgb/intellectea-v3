@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IntellecTea app</title>
+<meta name="description" content="IntellecTea, a coffee-themed study workspace with notes, slides, focus timer, calendar, and files.">
+<meta name="theme-color" content="#2B1912">
+<meta name="claude:search" content="IntellecTea, a coffee-themed demo note taking app. Write notes, tidy them with a simulated AI and build simple slides.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<p id="warn">The buttons are not running yet. Open this file in a web browser such as Chrome, not a file preview.</p>
+<main id="desk">
+<img id="logo" alt="IntellecTea logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADAAMADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDwMA0tJSiuI7w6UvagUooASilowaAClzzSYNKPyoAKUCgU6gLDdtG2nYzWp4X8O3XivX7LRbQhJbqTaZGHyxIBlnPsqgn8KQzJ2NtLYO0HGfekrV8RXlnd6i8emxmLTbcmK1U/eZB/G3qzfeJ98dAKy+aBCYopaOKYCYpKdSUANo4pTxSUAIaSnGkNADaMUtFCAKXFAp3egBAKUUUUAKBQKUDNKBzQAUYpcYo70DDFLR1oxQAlepfADT/t+u+IPLAN0miXK2/qHbC5H54/GvLq7j4MeLIfBvj+wvbqQR2dwGtLhz0RXxhj7Bgp+mamWwHCqCAARgjqDS4r1D44fDOfwd4gm1ixhLaJqMpkR0GRbytyYz6AnJU+nHavMKad1cY3FG2nYoxTFYYRSYqQ00igQwiilo70ANpKeabigBDSUppMUALinUCigBaKBS4oAUUooxSjpQMSlowaXFIAFaOgaLNr+qw2ELiMMGkllYZEUSKWdz7BQTWfivR/grpg1i+8T2MQBvZ9BuY7Ydyx2ggfy/Gk3ZAed3LQvPI1ujJDk+WGOW29s+/rVjVdPbTbsQsPleGKVSf4g6Bs/rVUqVJDAgjgg9Qa7HTLKHxzokOmxyRxa/pyFLYOcC8g6hM/3lyce36Ju2pSV9j0P4T/ABf03UNJXwT45EU1nInkW91c8oydBHKT0x2btxnGAaxPin8CL3wqJdY8OiXUNGxveP70tqOvOPvp/tDkd/WvKru0nsLiS2uoJIJ4zteORcMp9xXp3wt+OWpeDTFpWsmXUNE+6oJzLaj/AGCeq/7J/DHSk1bWIjyrgjIpa9u+L3wu0y70j/hPfBZil02ZfOuoLf7gB6yoOwz95e3XjmvESD2qlK4CZoIGKWkPNUIaRSGnYppFAhKQ0tBoAZRmlNIaAHUtIKdzQAAU6kpaBoUUopB1opDFzS0gFKaLAKK3PBXiu68E+J7HXbRd7Wz/ADxE4EsZGGX8R+uKws4q7p+janq7bdO029vT/wBO8DSfyFIVj13xx8NbL4g20njf4dMl2lyTJe6YuFlilPLFV7N6r36jOa8akjudOuzHKk1rdQNyrAo8bD26g12mgeFfif4YuhqWi6J4hsZgOXit2G4ejLjDD2IrqtS+JSajElp8Ufh+bhgNovooWtrhfcZxn8GA9qm7XmM5GHxpp/iS3jsPGVq07INkWqW4AuIh/tD+Mf5xWL4j8Lz6A0NxHPFfabc5NtewcpL7H+6w7g11s/w58N+Klab4f+JEuZzyNI1PENz9EY4V/wDPNc1pt7c+G7y70HXrWeOymby720lUh4W7SqD0deoPccdDSStsVe+51/wJ8fP4f19fDmov5ujau/kmOTlYpW4DY9G+6R7g9q5H4i+GR4O8a6roseRBDNugz/zyYbl/IHH4Vi6hbTaNqM1uXBltpPlkQ8NjlWHseCPrXd/He8S/8b290P8AWTaXaSS/7zJu/kRVdbonyPOcYPrSU6kx61QWAnNNNLiimIYaSnEc02gQh602n02gBwpR70gpwHFAC0Yo6UUDFA5p2KQDFL0pAGK3vB/gnWvHOp/YNHtvMKjdLM52xQL/AHnbt9Op7VB4U8NXni3XbbSLIqrzEl5X+5DGOWdvYDmus8Y+PLXT9NPg7wU72uhQkrcXa8S6lJ0Z2PXYew7j2wKTfRFGwzfDP4Z/ujb/APCba9Hw7MQLOF/QdQf/AB78Ky9W+PXjW/XybC5tdFtRwkGnwKgUemTk/liuQ8PeEde8VzGHQ9Jur4rwzRJ8if7zH5R+JrsB+z58QvJ8z+yrYHGdn2yPd/PH60rLqI5uX4i+Mp2LyeKdaJ9rtx/I1as/iz43tBsPiK7uoTw0N5tuI2HoQ4NZfiHwf4g8JyrHrmkXdjuOFeRPkf6MMqfwNY9OyHZHWy654d8TsP7U0yLQNRzlNR0tSsBbsZIOw/2oyCP7prbe5n8YqnhPxQ8Umuxxg6NrAcN9oH8MLv8Axo/RW6huD3rzer1vfSPZi2aRg9qTPav3jYcsAfQ4z9R7mlYVib7LJrGqWFnJ+6lcJbzF+PL2kqS3ptVefpUnjPXV8SeJ7/U4wRBJJsgU9VhQBEH/AHyoq342ud3ia5v4gI/7Rghu3C8YM0Su4Hplmb86pSeHZZtHfWNOlF7awYF0oGJbQnoXX+6ezjI7HB4poDHpMU7FJimFxKSlIOaSgBCKYakphGaYmIaQ0tIaBDh9KcKaKcDQMXFAopaQBS0lLnAJ9KBnY297/wAIr4DZbc7NT8RsyvIPvRWMbY2j08yQNn2T3p3w78HWGvT3OreIbwaf4c0sK95OTgyMfuxJ3LNjtzj6isTxRc+bqi24P7uyt4bRB6bEAb82LH8anuby81TTNL8O6bFLNDbhrh4olJMtw/LOcei7VHpg+tSB6nf/ALR0GiQrpfgrwzaWmnQfLE1zkZHqEQjH4kn1qvpn7UXiCGcf2nommXUOeRAXifHsSWH6VwVp8MfEVyoZ4re29pZefyANF38MvEVqhdIre5x2hl5/I4qOantcv2cux9N+FPHvhT4raVPZxpHKzJ/pOmXiguF9cdGH+0OntXg3xl+EjeA7tdU0oSSaHcvtAPLWrn+Bj3U9j+B9+BtrnVfDGrRXMD3OnahatvRsFXQ/j2/Q19O+AvHmjfGTwvdaJrMMS6gYfLvLTOBKv/PWP8cH1U/hRbl1WxJ8pU6MO7qsYLOx2qB3J4xXQ+PfBN/4B8QzaTehnj5e2uMYWeLsw9+xHY1g285tpBKn+sX7p/un1+orXcZoeJ7hJ9YlSJg8dskVqrDoRFGqZ/EqTU/grxM/hPxFbaiUE1qT5N5bsMrPbtxIjDuCP1ArDoIyKPIVjqPiV4UTwb4vvNOtmL2EgW5s3JzugcZXnvjkfhXL16V8XT9r8OfD/UX/ANdNooic9yEIx/M15rSWxIlIRS0UykNpp4p9MNMljaQ0tFAhR1p2aQUvbmgYtLwKQCgc0hi0vakHFLmgCzMz31/Iyq0jzSEhVGSxJ6D3rtbDwXq6Wwh1HXdO8OQuMm3knCyt7sAQT+J/KuS0zVX0eOWe1Oy+f93HN3hXHzFfRj0z2GfWobS0k1GVi9zbxHOWluZgoJPueTUyTZUWkegr8JLy4jNxpHim0u2HOUZgP++lY1UbV/GfgOZY9Zgku7MnAaRt6n/dkHIPsfyrlLm01fwlfRPvktJnQSwz28oKSoejK6nDLx+mDXonhP4p2uqQ/wBk+Ko4SJBs+0so8uT2kXoPr0+lYyUkrvVGkWumhoxTeH/iFphDIshUco3yzQH2P9ehrg9V8N654A1OLVtMuJtkD74byHhoz6MO3p6H9K6bxJ8Nr3SLka14QlkAHz/Z0fLKP9g/xL7H9ai0b4n28g+ya/bNbzD5HkRCVPruTqP1qINrWGq7Fys9J6M6yx+J/g/4raImgeP4k02+X/VXyfLGH/vq3Plk9wflPrXK61+z54lgYz+Hbiy8Q2Lcxy28yq+PcE4/ImlvfDHg3xBmexv7e1kbkm3mUD8Ubp+GKyX8HWOj5ZfGMdoncRnax/BX5rSNRdNDN02irP8ACfxJpaGfXlsdCtl+9Nf3SD/vlFLMx9gK5vVW0+OUQaYZZYY+txMu1pm9Qv8ACvoMk9z6DQ1O70a1Y/YWutUujwbu8Pyr/up3/wCBflWEzMzFmOSeSTWsbvcho9J+JCPqnw+8Ba1ajfZQWT6fKV5EU6kZB9M4P5V5tXY+APHUHh+O60LXrU6j4Z1Li7tv4om7Sx+jDA+uB3FV/HXgOXwo1vqFjcrqfh+/+ex1GPlXH9x/7rjuPb6gNaaEHKGkpe1JTGIaaacaaaYhpGKQ0tJ9aBDhTqYOKdmgB1L+FNFOzSYwpaQcUvWgYqIXYKoyTwPep4tOvZrlbaO0uHnY4EaxMWJ+mM1XFXoNe1a0hMFvql9DERtKR3DquPTANGoHQ+MF/snw74f8O3MiPqVj9onuUVg32bzWUrCSP4htLEdi1cjVi1sZr4MLZTNMuWMS8uw9QO/vjmq54OD1FCVh3Ok8NeP9a8MhYYJhcWg/5dp8lR/unqv4ce1dReeN/BfihAde0WeC4xjzogGI/wCBLgn8RXmdFQ6UW79S1NpWOwvLL4ecvBqus/8AXMQgn8yBWLeXWhwfLpmn3Eh/57XsgP5IuB+ZNZNbVr4TvWtEv9RePSrFxlJ7vKmUf9M0+8/4DHuKOW27Fe/Qx2ZpGLHknmm1bvZ7Rf3Fgknkg8yy4Ekp9SBwo9hn3JqpVkoD0r0zRFuPB/w11xPEsgFtrkCjS9IlOZDLnIutvWNQO/G7j2rzMnHPpXc/FWL7fdaP4qJeJtfsVuHtZPvQMgEZx/sNtyvtmk+wmcLmkNKaQ0wEzTTTiabTExtIaU8UhNAhaWmilFADxSimjpTqBhS5pKUUDClpuaUUCHI7RsHRirKcgg4IPrXS2HijT9QK2/ivTvt8TfL/AGhbkR3sXvu+7L9HBPuK5iilYDp/FvgqTw9Ba6rYXiaroN9n7LqES7QT3jkX+Bx3B/CuayK9G+Dt2utz6l4CvzvsNdt3MIb/AJY3SLuR19Dx+OBXO+A9JiuvGNtBqEeYLJpLm5Q/3YQWIP4qBU3te5S1L/lWngCygmuLaK78S3MYmjinUNFp0ZGVZlPDSkcgHheOM1ymoaleardyXl/dTXVzIctLKxZj+fb2p2r6nPrWp3WpXTl5rqVpXJ9z0/Dp+FVKcV3BvsFFAozVCLWmJdSalaR2UYkunmRYUKhgzkgKMNwecdeK6r4tXcN34pVfPjuNRgtYoNSlhz5LXS5DiMHoo4HGBkHArltJkuYdWspbNWa6S4jaFVGSXDDaB+OK6H4sW8Fr8R/EEdttEf2ouQvRXYBmH4MWqeoHJ000tITVAIelJ2pTTaCWIabmnGm0ALmlpop1ADh70tNFOoGLRSUooAWkFLSUALRRS0Adz8ELd7j4paEU4EUjzOfRVjYmo/DV0lx4g8W3kf3X0+/kQj0ZuP0Nafgph4H8D6x4wuP3d9qcbaVpCn7x3f62UeyjjPqMd65/wmv2XQ/Et+RhBY/ZVPq0jAY/Ssp7MqK1OXAroPBvgbV/HF9Jb6akccFuu+6vJ22Q2yerN+fHWsO3hkuZ44IULyyuI0UfxMTgD869H+JmrR+FNOt/hxosmy3slWTVpo+DeXTAEhj3VeOPp6VbfRCKl1a/C7w0Wt2n1rxZdpw0ls62lrnvtJBYj36VnP4i8Cs3HgS5Ue2tSZ/9ArkKSiwjtrf4iafoOZfC3hOw0q9wQt9cTPdzxe6b8Kp98Vxk80tzNJPNI8ksjF3dzksxOSSe5plFNKw7gBSE0tNNMQhpDRSGgQlBoJpKAAUtIKWgBc07NNFAPtQA7NOpoNLQMUUUlKDQAua6fwp4Vh1CGTW9dmax8PWjYmnH37h+vkwj+Jz+Sjk1maNY2bh9Q1UuunwHBjjOJLmTqIkPb1Lfwj3IBm1TXpfEdzEb+4Szs7dfLt7S3jJjt0/uomcfUk5J5JNSxoteJ/EV7461q3S2sxBbQqLXTtPh5W3iHRR6nuT3q14nlg0DRrfwvbSLJOH+0X0ingyY4T8P6CqUXia30W3eHQLVoJpF2yX9wQ0xHooHCD6ZPvXPMzOxZiWYnJJOSTU2beuyKvZaHT/DCCO4+Inh2OYAp9ujYg99p3f0rF1nUJdW1i/1CZi0l1cSTMT6sxP9am8L6qND8SaXqbfctLqOZ/8AdDDd+mar6vZnT9VvbM8+RO8YPqAxwfxHNX1IKmaOtFFMApD0o6UHk0AJmkzSnpSZoEIelNzTjTCDQAUlLSUAFLSUtACjijNGaBQAo5pQabS0AOzSimilBwaALV5ded5UKH9zAuxB79Wb6k/09Kr0maM0DFzSZozRnNABmrF3dteCKST/AFqII2P98KMKfrjA/AVXxRQAuaKSjIFAAxpM0ZyaSgQZoJpCcUmaAFNJQaM0AIaQmikoA//Z">
+<h2 id="hello">IntellecTea</h2>
+</main>
+<main id="musicView" hidden>
+<h2>Study playlist</h2>
+<input id="yt" placeholder="Paste a YouTube playlist link" aria-label="Playlist link">
+<a id="ytOpen" target="_blank" rel="noopener" hidden>▶ Open playlist in YouTube</a>
+</main>
+<main id="meView" hidden>
+<h2>Profile</h2>
+<input id="uName" placeholder="Your name or nickname" aria-label="Name">
+<input id="uGoal" placeholder="What are you studying?" aria-label="Goal">
+<small>Saved only in this browser.</small>
+</main>
+<main id="todoView" hidden>
+<h2>To-do</h2>
+<input id="task" placeholder="Homework to finish" aria-label="New task">
+<button id="addTask">+ Add task</button>
+<div id="tasks"></div>
+<small>Tap a task to remove it when done.</small>
+</main>
+<main id="timerView" hidden>
+<h2>Focus timer</h2>
+<h2 id="time">25:00</h2>
+<div class="row"><button id="start">Start / pause</button><button id="focus">25 min focus</button><button id="rest">5 min break</button></div>
+<input id="mins" type="number" min="1" max="600" placeholder="Custom minutes" aria-label="Custom minutes">
+<button id="setMin">Set custom time</button>
+</main>
+<main id="examView" hidden>
+<h2>Exam countdown</h2>
+<input id="exam" type="date" aria-label="Exam date">
+<p id="days">Pick your exam date.</p>
+</main>
+<main id="tableView" hidden>
+<h2>Timetable</h2>
+<select id="day" aria-label="Day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+<input id="at" type="time" aria-label="Start time">
+<input id="subject" placeholder="Subject or class" aria-label="Subject">
+<button id="addClass">+ Add to this day</button>
+<div id="classes"></div>
+<small>Tap a class to remove it.</small>
+</main>
+<main id="setView" hidden>
+<label>Wallpaper<select id="wall"><option value="">Coffee tiles</option><option value="latte">Latte</option><option value="mocha">Mocha fade</option></select></label>
+<label>Clock<select id="h24"><option value="">12-hour</option><option value="1">24-hour</option></select></label>
+<label>Set clock time<input id="clockAt" type="time"></label>
+<button id="realTime">Use device time</button>
+<button id="wipe">Erase my saved data</button>
+</main>
+<main id="filesView" hidden>
+<div id="tools"><label class="up">⬆ Upload<input id="upload" type="file" multiple hidden></label><button id="delFile" disabled>🗑 Delete</button></div>
+<div id="path">💻 This PC › <b id="folder">All files</b></div>
+<div id="side"><button data-k="" class="on">🗂 All files</button><button data-k="Pictures">🖼 Pictures</button><button data-k="Documents">📄 Documents</button><button data-k="Other">📦 Other</button></div>
+<div id="fileList"></div>
+<div id="viewer"></div>
+<small id="fileMsg">Files stay in this browser only.</small>
+</main>
+<main id="calView" hidden>
+<div class="row" id="calHead"><button id="prev" aria-label="Previous month">‹</button><b id="month"></b><button id="next" aria-label="Next month">›</button><button id="today">Today</button></div>
+<div id="cal"></div>
+</main>
+<main id="alarmView" hidden>
+<input id="alarmAt" type="time" aria-label="Alarm time">
+<button id="addAlarm">+ Add alarm</button>
+<div id="alarms"></div>
+<small>Alarms only ring while IntellecTea is open.</small>
+</main>
+<div id="ring" hidden><b>⏰ Alarm!</b><button id="stop">Stop</button></div>
+<div id="menu" hidden>
+<button data-app="calView"><span>📆</span>Calendar</button>
+<button data-app="alarmView"><span>⏰</span>Alarm</button>
+<button data-app="filesView"><span>📁</span>Files</button>
+<button data-app="notesView"><span>📝</span>Notes</button>
+<button data-app="slidesView"><span>📊</span>Slides</button>
+<button data-app="musicView"><span>🎵</span>Playlist</button>
+<button data-app="meView"><span>👤</span>Profile</button>
+<button data-app="todoView"><span>✅</span>To-do</button>
+<button data-app="timerView"><span>⏱️</span>Focus</button>
+<button data-app="examView"><span>📅</span>Exams</button>
+<button data-app="tableView"><span>🗓️</span>Timetable</button>
+<button data-app="setView"><span>⚙️</span>Settings</button>
+</div>
+<div id="show" hidden><div id="stage"></div><button id="exit">✕ Exit</button></div>
+<nav id="nav">
+<button id="menuBtn" aria-label="Menu"><img id="navLogo" alt="" width="34" height="34"></button>
+<div id="apps">
+<button data-app="notesView" aria-label="Notes">📝</button>
+<button data-app="slidesView" aria-label="Slides">📊</button>
+<button data-app="musicView" aria-label="Playlist">🎵</button>
+<button data-app="meView" aria-label="Profile">👤</button>
+<button data-app="todoView" aria-label="To-do">✅</button>
+<button data-app="timerView" aria-label="Focus timer">⏱️</button>
+<button data-app="examView" aria-label="Exams">📅</button>
+<button data-app="tableView" aria-label="Timetable">🗓️</button>
+<button data-app="filesView" aria-label="Files">📁</button>
+<button data-app="calView" aria-label="Calendar">📆</button>
+<button data-app="alarmView" aria-label="Alarm">⏰</button>
+<button data-app="setView" aria-label="Settings">⚙️</button>
+</div>
+<span id="tray"><span id="net"></span><span id="bat"></span><span id="clock"></span></span>
+</nav>
+
+<main id="notesView" hidden>
+<div class="row" id="noteList"></div>
+<input id="title" placeholder="Note title" aria-label="Note title">
+<textarea id="body" rows="10" placeholder="Start typing..." aria-label="Note"></textarea>
+<div class="row">
+<button id="addNote">+ New note</button>
+<button id="brew">✨ Brew with AI</button>
+<button id="delNote">Delete note</button>
+</div>
+<small>Demo: the AI is simulated. The real app would use a Qwen model.</small>
+</main>
+
+<main id="slidesView" hidden>
+<div class="row" id="slideList"></div>
+<input id="sTitle" placeholder="Slide title" aria-label="Slide title">
+<textarea id="sBody" rows="5" placeholder="One point per line" aria-label="Slide points"></textarea>
+<div class="row" id="ribbon">
+<button id="present">▶ Present</button>
+<button id="addSlide">+ New slide</button>
+<button id="dup">Duplicate</button>
+<button id="up">↑ Move up</button>
+<button id="down">↓ Move down</button>
+<button id="theme">🎨 Theme</button>
+<button id="pic">🖼 Picture</button>
+<button id="picSize">Picture size</button>
+<button id="noPic">Remove picture</button>
+<button id="bigger">A+</button>
+<button id="smaller">A−</button>
+<button id="align">Align</button>
+<button id="shRect">▭ Box</button>
+<button id="shCircle">● Circle</button>
+<button id="shTri">▲ Triangle</button>
+<button id="shStar">★ Star</button>
+<button id="shLine">— Line</button>
+<button id="noShape">Remove last shape</button>
+<input id="picFile" type="file" accept="image/*" hidden>
+<button id="fromNote">Add slide from note</button>
+<button id="delSlide">Delete slide</button>
+</div>
+<div id="slide"></div>
+</main>
+</body>
+</html>
